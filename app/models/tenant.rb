@@ -1,4 +1,14 @@
-class Tenant < ApplicationRecord
+# == Schema Information
+#
+# Table name: tenants
+#
+#  id         :integer          not null, primary key
+#  subdomain  :string
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#
+
+class Tenant < PublicRecord
   after_create :create_db
   after_destroy :delete_db
   validates :subdomain, presence: true
