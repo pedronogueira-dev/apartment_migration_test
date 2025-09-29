@@ -6,7 +6,7 @@
               data: { controller: "autosubmit", turbo_frame: "entries_frame" } do %>
   <label for="current_tenant_id">Tenant:</label>
   <%= select_tag :current_tenant_id,
-        options_for_select(@tenants.pluck(:subdomain), selected: params[:current_tenant_id]),
+        options_for_select(@tenants.pluck(:subdomain, :id), selected: params[:current_tenant_id]),
         include_blank: "— public —",
         data: { action: "change->autosubmit#submit" } %>
     <% end %>
