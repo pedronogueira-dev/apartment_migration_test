@@ -23,5 +23,6 @@ module ApartmentMigrationTest
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+    Dir[File.join(Rails.root, "lib", "core_extend", "*.rb")].sort.each { |file| require file }
   end
 end
