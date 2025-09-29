@@ -54,6 +54,7 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+  gem "annotate", "~> 2.6"
 end
 
 group :test do
@@ -62,4 +63,4 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "ros-apartment", require: "apartment"
+# gem "ros-apartment", require: "apartment"
