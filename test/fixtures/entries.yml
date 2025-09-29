@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  value: 9.99
+  recorded_at: 2025-09-26 14:23:51
+  entry_type: one
+  entry_point: one
+
+two:
+  value: 9.99
+  recorded_at: 2025-09-26 14:23:51
+  entry_type: two
+  entry_point: two

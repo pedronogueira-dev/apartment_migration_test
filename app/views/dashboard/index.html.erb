@@ -1,0 +1,26 @@
+<div class="dashboard">
+  <h1>Dashboard</h1>
+
+  <!-- Tenant selector (GET) that targets the frame below; no session involved -->
+  <%= form_with url: dashboard_index_path, method: :get,
+              data: { controller: "autosubmit", turbo_frame: "entries_frame" } do %>
+  <label for="current_tenant_id">Tenant:</label>
+  <%= select_tag :current_tenant_id,
+        options_for_select(@tenants.pluck(:subdomain), selected: params[:current_tenant_id]),
+        include_blank: "— public —",
+        data: { action: "change->autosubmit#submit" } %>
+    <% end %>
+
+  <!-- Only this frame gets replaced by the response when the form submits -->
+  <%= turbo_frame_tag "entries_frame" do %>
+    <%= render "entries_frame", entry_points: @entry_points %>
+  <% end %>
+</div>
+
+<style>
+  .dashboard { max-width: 1100px; margin: 0 auto; }
+  table.ep-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+  .ep-table th, .ep-table td { border: 1px solid #ddd; padding: .5rem; }
+  .ep-row { background: #fafafa; }
+  .muted { color: #888; font-style: italic; }
+</style>

@@ -1,0 +1,41 @@
+<table class="ep-table">
+  <thead>
+    <tr>
+      <th colspan="3">EntryPoint</th>
+      <th colspan="4">Entry</th>
+    </tr>
+    <tr>
+      <th>Serial #</th>
+      <th>Lat</th>
+      <th>Long</th>
+      <th>Recorded At</th>
+      <th>Type</th>
+      <th>Value</th>
+      <th>EntryPoint ID</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% entry_points.each do |ep| %>
+      <!-- Parent row -->
+      <tr class="ep-row">
+        <td><strong><%= ep.serial_nr %></strong></td>
+        <td><%= ep.lat %></td>
+        <td><%= ep.long %></td>
+        <td colspan="4" class="muted">entries below…</td>
+      </tr>
+
+      <!-- Child rows -->
+      <% ep.entries.each do |e| %>
+        <tr class="entry-row">
+          <td></td>
+          <td></td>
+          <td></td>
+          <td><%= e.recorded_at&.strftime('%Y-%m-%d %H:%M') %></td>
+          <td><%= e.entry_type.name %></td>
+          <td><%= e.value %></td>
+          <td><%= e.entry_point.serial_nr %></td>
+        </tr>
+      <% end %>
+    <% end %>
+  </tbody>
+</table>

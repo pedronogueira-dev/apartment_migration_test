@@ -1,0 +1,12 @@
+<% content_for :title, "Editing entry point" %>
+
+<h1>Editing entry point</h1>
+
+<%= render "form", entry_point: @entry_point %>
+
+<br>
+
+<div>
+  <%= link_to "Show this entry point", @entry_point %> |
+  <%= link_to "Back to entry points", entry_points_path %>
+</div>

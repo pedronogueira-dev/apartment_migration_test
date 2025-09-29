@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @tenant_user %>
+
+<div>
+  <%= link_to "Edit this tenant user", edit_tenant_user_path(@tenant_user) %> |
+  <%= link_to "Back to tenant users", tenant_users_path %>
+
+  <%= button_to "Destroy this tenant user", @tenant_user, method: :delete %>
+</div>

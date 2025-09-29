@@ -1,0 +1,11 @@
+<% content_for :title, "New entry type" %>
+
+<h1>New entry type</h1>
+
+<%= render "form", entry_type: @entry_type %>
+
+<br>
+
+<div>
+  <%= link_to "Back to entry types", entry_types_path %>
+</div>

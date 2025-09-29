@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Entry points" %>
+
+<h1>Entry points</h1>
+
+<div id="entry_points">
+  <% @entry_points.each do |entry_point| %>
+    <%= render entry_point %>
+    <p>
+      <%= link_to "Show this entry point", entry_point %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New entry point", new_entry_point_path %>

@@ -1,0 +1,12 @@
+<% content_for :title, "Editing tenant user" %>
+
+<h1>Editing tenant user</h1>
+
+<%= render "form", tenant_user: @tenant_user %>
+
+<br>
+
+<div>
+  <%= link_to "Show this tenant user", @tenant_user %> |
+  <%= link_to "Back to tenant users", tenant_users_path %>
+</div>

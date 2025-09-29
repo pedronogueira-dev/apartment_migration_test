@@ -1,0 +1,32 @@
+<%= form_with(model: entry_point) do |form| %>
+  <% if entry_point.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(entry_point.errors.count, "error") %> prohibited this entry_point from being saved:</h2>
+
+      <ul>
+        <% entry_point.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :serial_nr, style: "display: block" %>
+    <%= form.text_field :serial_nr %>
+  </div>
+
+  <div>
+    <%= form.label :lat, style: "display: block" %>
+    <%= form.text_field :lat %>
+  </div>
+
+  <div>
+    <%= form.label :long, style: "display: block" %>
+    <%= form.text_field :long %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

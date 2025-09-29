@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Tenant users" %>
+
+<h1>Tenant users</h1>
+
+<div id="tenant_users">
+  <% @tenant_users.each do |tenant_user| %>
+    <%= render tenant_user %>
+    <p>
+      <%= link_to "Show this tenant user", tenant_user %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New tenant user", new_tenant_user_path %>
