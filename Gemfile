@@ -64,3 +64,6 @@ group :test do
 end
 
 # gem "ros-apartment", require: "apartment"
+
+gem "tenant_data", path: "engines/tenant_data"
+gem "iot_data", path: "engines/iot_data"

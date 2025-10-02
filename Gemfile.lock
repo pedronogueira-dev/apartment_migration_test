@@ -1,3 +1,15 @@
+PATH
+  remote: engines/iot_data
+  specs:
+    iot_data (0.1.0)
+      rails (>= 8.0.3)
+
+PATH
+  remote: engines/tenant_data
+  specs:
+    tenant_data (0.1.0)
+      rails (>= 8.0.3)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -373,6 +385,7 @@ DEPENDENCIES
   capybara
   debug
   importmap-rails
+  iot_data!
   jbuilder
   kamal
   pg (~> 1.1)
@@ -385,6 +398,7 @@ DEPENDENCIES
   solid_cache
   solid_queue
   stimulus-rails
+  tenant_data!
   thruster
   turbo-rails
   tzinfo-data
