@@ -1,4 +1,4 @@
-class Iot::Record < ApplicationRecord
+class IotData::ApplicationRecord < ::ApplicationRecord
   self.abstract_class = true
 
   connects_to shards: {

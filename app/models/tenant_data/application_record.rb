@@ -1,4 +1,4 @@
-class Tenant::Record < ApplicationRecord
+class TenantData::ApplicationRecord < ::ApplicationRecord
   self.abstract_class = true
   connects_to shards: {
                         default: { writing: :primary }
@@ -7,7 +7,7 @@ class Tenant::Record < ApplicationRecord
                       ).freeze
 
   class << self
-    # Ensures unknown shards will default 
+    # Ensures unknown shards will default
     def connection
       super
     rescue ActiveRecord::ConnectionNotDefined

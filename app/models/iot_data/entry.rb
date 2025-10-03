@@ -16,15 +16,8 @@
 #  index_entries_on_entry_type_id   (entry_type_id)
 #
 
-class Iot::Entry < Iot::Record
+class IotData::Entry < IotData::ApplicationRecord
   self.table_name = "entries"
-  belongs_to :entry_type,
-            class_name: "EntryType",
-            foreign_key: :entry_type_id,
-            optional: true
-  belongs_to :entry_point,
-              class_name: "Tenant::EntryPoint",
-              foreign_key: :entry_point_id,
-              inverse_of: :entries,
-              optional: false
+  include BelongsToEntryPoint
+  include BelongsToEntryType
 end
