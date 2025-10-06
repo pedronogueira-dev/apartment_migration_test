@@ -3,7 +3,7 @@ class EntryPointsController < ApplicationController
 
   # GET /entry_points or /entry_points.json
   def index
-    @entry_points = EntryPoint.all
+    @entry_points = TenantData::EntryPoint.all
   end
 
   # GET /entry_points/1 or /entry_points/1.json
@@ -12,7 +12,7 @@ class EntryPointsController < ApplicationController
 
   # GET /entry_points/new
   def new
-    @entry_point = EntryPoint.new
+    @entry_point = Tenant::EntryPoint.new
   end
 
   # GET /entry_points/1/edit
@@ -21,7 +21,7 @@ class EntryPointsController < ApplicationController
 
   # POST /entry_points or /entry_points.json
   def create
-    @entry_point = EntryPoint.new(entry_point_params)
+    @entry_point = Tenant::EntryPoint.new(entry_point_params)
 
     respond_to do |format|
       if @entry_point.save
@@ -60,7 +60,7 @@ class EntryPointsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_entry_point
-      @entry_point = EntryPoint.find(params.expect(:id))
+      @entry_point = Tenant::EntryPoint.find(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.

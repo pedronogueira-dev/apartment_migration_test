@@ -14,6 +14,12 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_26_132351) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
+  create_table "ar_internal_metadata", primary_key: "key", id: :string, force: :cascade do |t|
+    t.string "value"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "entries", force: :cascade do |t|
     t.decimal "value"
     t.datetime "recorded_at", precision: nil
@@ -38,6 +44,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_26_132351) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "schema_migrations", primary_key: "version", id: :string, force: :cascade do |t|
   end
 
   create_table "tenant_users", force: :cascade do |t|

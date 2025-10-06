@@ -9,17 +9,18 @@
 #
 
 class Tenant < PublicRecord
-  after_create :create_db
-  after_destroy :delete_db
+  # after_create :create_db
+  # after_destroy :delete_db
   validates :subdomain, presence: true
 
   private
 
-  def create_db
-    Apartment::Tenant.create(subdomain)
-  end
+  # def create_db
+  #   Apartment::Tenant.create(subdomain)
+  #   ActiveRecord::Base.connection.execute("CREATE SCHEMA IF NOT EXISTS \"uuid-ossp\";")
+  # end
 
-  def delete_db
-    Apartment::Tenant.drop(subdomain)
-  end
+  # def delete_db
+  #   Apartment::Tenant.drop(subdomain)
+  # end
 end

@@ -3,7 +3,7 @@ class EntriesController < ApplicationController
 
   # GET /entries or /entries.json
   def index
-    @entries = Entry.all
+    @entries = Iot::Entry.all
   end
 
   # GET /entries/1 or /entries/1.json
@@ -12,7 +12,7 @@ class EntriesController < ApplicationController
 
   # GET /entries/new
   def new
-    @entry = Entry.new
+    @entry = Iot::Entry.new
   end
 
   # GET /entries/1/edit
@@ -21,7 +21,7 @@ class EntriesController < ApplicationController
 
   # POST /entries or /entries.json
   def create
-    @entry = Entry.new(entry_params)
+    @entry = Iot::Entry.new(entry_params)
 
     respond_to do |format|
       if @entry.save
@@ -60,7 +60,7 @@ class EntriesController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_entry
-      @entry = Entry.find(params.expect(:id))
+      @entry = Iot::Entry.find(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.

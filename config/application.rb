@@ -16,6 +16,8 @@ module ApartmentMigrationTest
     # Common ones are `templates`, `generators`, or `middleware`, for example.
     config.autoload_lib(ignore: %w[assets tasks])
 
+    config.active_record.schema_migrations_table_name   = "public.schema_migrations"
+    config.active_record.internal_metadata_table_name   = "public.ar_internal_metadata"
     # Configuration for the application, engines, and railties goes here.
     #
     # These settings can be overridden in specific environments using the files
@@ -23,6 +25,7 @@ module ApartmentMigrationTest
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
-    Dir[File.join(Rails.root, "lib", "core_extend", "*.rb")].sort.each { |file| require file }
+    Rails.autoloaders.main.collapse(Rails.root.join("lib/core_extended"))
+    Dir[File.join(Rails.root, "lib", "core_extended", "*.rb")].sort.each { |file| require file }
   end
 end
