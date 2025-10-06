@@ -1,0 +1,11 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <p class="mb-0">
+       Public connection: <%= ::ApplicationRecord.connection_db_config.configuration_hash %>
+    </p>
+    <p class="mb-0">
+        TenantData connection: <%= TenantData::ApplicationRecord.connection_db_config.configuration_hash %> 
+    </p>
+    <p class="mb-0">
+        IotConnection connection: <%= TenantData::ApplicationRecord.connection_db_config.configuration_hash %>
+    </p>
+</div>
