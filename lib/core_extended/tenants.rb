@@ -1,8 +1,13 @@
 module Tenants
-  path = File.expand_path("config/tenants.yml", Rails.root)
-
+  config_path =
+    if ENV["USE_MULTI_DB"].present?
+      Rails.root.join("config/tenants_multidb.yml")
+    else
+      Rails.root.join("config/tenants.yml")
+    end
   # Parse ERB so you can still use <%= %> in your YAML if needed
-  raw = ERB.new(File.read(path)).result
+
+  raw = ERB.new(File.read(config_path)).result
   CONFIG = YAML.safe_load(raw, aliases: true, symbolize_names: true)[Rails.env.to_sym].freeze
 
   SHARDS = CONFIG.keys.freeze
