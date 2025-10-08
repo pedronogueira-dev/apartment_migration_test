@@ -5,13 +5,4 @@ class TenantData::ApplicationRecord < ::ApplicationRecord
                       }.merge(
                         Tenants::SHARDS.index_with { |subdomain| { writing: "tenant_#{subdomain}".to_sym } }
                       ).freeze
-
-  class << self
-    # Ensures unknown shards will default
-    def connection
-      super
-    rescue ActiveRecord::ConnectionNotDefined
-      ActiveRecord::Base.connected_to(role: :writing, shard: :default) { super }
-    end
-  end
 end

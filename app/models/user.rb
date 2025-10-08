@@ -8,5 +8,5 @@
 #  updated_at :datetime         not null
 #
 
-class User < PublicRecord
+class User < ApplicationRecord
 end

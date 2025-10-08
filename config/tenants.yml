@@ -3,7 +3,7 @@ development:
     tenant:
       adapter: postgresql
       encoding: unicode
-      database: apartment_migration_test_development
+      database: apartment_migration_schema
       database_username: dev
       database_password: dev
       database_pool: 10
@@ -12,7 +12,7 @@ development:
     iot:
       adapter: postgresql
       encoding: unicode
-      database: apartment_migration_test_development
+      database: apartment_migration_schema
       database_username: dev
       database_password: dev
       database_pool: 10
@@ -22,7 +22,7 @@ development:
     tenant:
       adapter: postgresql
       encoding: unicode
-      database: apartment_migration_test_development
+      database: apartment_migration_schema
       database_username: dev
       database_password: dev
       database_pool: 10
@@ -31,7 +31,7 @@ development:
     iot:
       adapter: postgresql
       encoding: unicode
-      database: apartment_migration_test_development
+      database: apartment_migration_schema
       database_username: dev
       database_password: dev
       database_pool: 10

@@ -1,24 +1,12 @@
-# README
+# ENGINES
+INSTALL MIGRATIONS:
+rails tenant_data:install:migrations
+rails iot_data:install:migrations
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+# SCHEMA EXAMPLES + ENGINES
+rails db:drop:_unsafe db:create db:schema:dump db:migrate db:seed
+rails s
 
-Things you may want to cover:
-
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+# MULTIDB EXAMPLES
+USE_MULTI_DB="1" rails db:drop:_unsafe db:create db:schema:dump db:migrate db:seed
+USE_MULTI_DB="1" rails s

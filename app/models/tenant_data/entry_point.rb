@@ -10,7 +10,7 @@
 #  updated_at :datetime         not null
 #
 
-class TenantData::EntryPoint < TenantData::ApplicationRecord
+class TenantData::EntryPoint < ::TenantData::ApplicationRecord
   include HasEntries
 
   self.table_name = "entry_points"

@@ -23,10 +23,18 @@ default: &default
 development:
   primary:
     <<: *default
-    database: apartment_migration_test_development
+    database: <%= ENV["USE_MULTI_DB"].present? ? "apartment_migration_multidb" : "apartment_migration_schema" %>
     database_username: dev
     database_password: dev
     schema_search_path: "public"
+    migrations_paths:
+    <% if ENV["USE_MULTI_DB"].present? %>
+      - db/migrate
+    <% else %>
+      - db/migrate
+      - db/tenant_data
+      - db/iot_data
+    <% end %>
 <%= Tenants.tenant_db_configurations(:a, indent: 1) %>
 <%= Tenants.tenant_db_configurations(:b, indent: 1) %>
 
@@ -63,7 +71,7 @@ development:
 test:
   <<: *default
   database: apartment_migration_test_test
-  database_pool: 20
+  database_pool: 5
   database_username: test
   database_password: test
 # As with config/credentials.yml, you never want to store sensitive information,

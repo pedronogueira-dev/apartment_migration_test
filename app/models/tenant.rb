@@ -8,7 +8,7 @@
 #  updated_at :datetime         not null
 #
 
-class Tenant < PublicRecord
+class Tenant < ApplicationRecord
   # after_create :create_db
   # after_destroy :delete_db
   validates :subdomain, presence: true

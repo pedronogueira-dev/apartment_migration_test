@@ -9,5 +9,6 @@
 #  updated_at :datetime         not null
 #
 
-class EntryType < PublicRecord
+class EntryType < ApplicationRecord
+  validates :name, presence: true
 end

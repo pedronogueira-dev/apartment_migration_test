@@ -14,7 +14,7 @@
 #  index_tenant_users_on_user_id    (user_id)
 #
 
-class TenantUser < PublicRecord
+class TenantUser < ApplicationRecord
   belongs_to :tenant
   belongs_to :user
 end

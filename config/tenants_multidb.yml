@@ -8,7 +8,8 @@ development:
       database_password: dev
       database_pool: 10
       host: localhost
-      schema_search_path: "public"
+      migrations_paths: 
+        - db/tenant_data
     iot:
       adapter: postgresql
       encoding: unicode
@@ -17,7 +18,8 @@ development:
       database_password: dev
       database_pool: 10
       host: localhost
-      schema_search_path: "public"
+      migrations_paths:
+        - db/iot_data
   b:
     tenant:
       adapter: postgresql
@@ -27,7 +29,8 @@ development:
       database_password: dev
       database_pool: 10
       host: localhost
-      schema_search_path: "public"
+      migrations_paths: 
+        - db/tenant_data
     iot:
       adapter: postgresql
       encoding: unicode
@@ -36,6 +39,7 @@ development:
       database_password: dev
       database_pool: 10
       host: localhost
-      schema_search_path: "public"
+      migrations_paths:
+        - db/iot_data
   # staging:
 # production:

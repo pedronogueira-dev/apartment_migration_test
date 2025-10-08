@@ -1,9 +1,12 @@
 class DashboardController < ApplicationController
   def index
     @tenants = Tenant.order(:subdomain)
-
     # Same query regardless of tenant/public; if public has no data, it returns empty
-    @entry_points = TenantData::EntryPoint.includes(:entries).order(:serial_nr)
+    @entry_points = if ENV["USE_MULTI_DB"].present? && Current.tenant.nil?
+                      []
+    else
+                      TenantData::EntryPoint.includes(:entries).order(:serial_nr)
+    end
     # When a Turbo Frame requests this action, render only the frame content for fast partial updates.
     respond_to do |format|
       format.html # render the full page (with the frame) for normal navigation

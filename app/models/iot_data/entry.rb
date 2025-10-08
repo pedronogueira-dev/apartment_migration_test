@@ -16,7 +16,7 @@
 #  index_entries_on_entry_type_id   (entry_type_id)
 #
 
-class IotData::Entry < IotData::ApplicationRecord
+class IotData::Entry < ::IotData::ApplicationRecord
   self.table_name = "entries"
   include BelongsToEntryPoint
   include BelongsToEntryType
