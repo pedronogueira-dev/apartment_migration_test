@@ -16,7 +16,8 @@ class Tenant < PublicRecord
   private
 
   def create_db
-    ApplicationRecord.connection.execute(%(CREATE SCHEMA IF NOT EXISTS "#{subdomain}"))
+    user  = ActiveRecord::Base.connection_db_config.configuration_hash[:username]
+    ApplicationRecord.connection.execute(%(CREATE SCHEMA IF NOT EXISTS "#{subdomain}" AUTHORIZATION "#{user}"))
   end
 
   # def delete_db
@@ -26,7 +27,6 @@ class Tenant < PublicRecord
   def migrate_schema
     # We’ll switch the search_path on the primary connection (Apartment does this)
     conn = ApplicationRecord.connection
-
     prev_path = conn.schema_search_path
     # Put tenant first so AR internal tables live inside the tenant schema:
     conn.schema_search_path = %("#{subdomain}")
