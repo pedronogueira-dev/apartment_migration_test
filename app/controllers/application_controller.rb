@@ -1,6 +1,4 @@
 class ApplicationController < ActionController::Base
-  include ModelAliases
-  helper ModelAliases
   protect_from_forgery with: :exception
 
   around_action :switch_tenant_from_param
@@ -13,9 +11,9 @@ class ApplicationController < ActionController::Base
     tenant = Tenant.find_by(id: params[:current_tenant_id].presence)
 
     if tenant.present?
-      Apartment::Tenant.switch(tenant.subdomain) { yield }
+      ConnectionSwitcher.switch_shard(tenant.subdomain) { yield }
     else
-      Apartment::Tenant.switch(:default) { yield }
+      ConnectionSwitcher.switch_shard(:default) { yield }
     end
   end
 end
