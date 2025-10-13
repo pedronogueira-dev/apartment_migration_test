@@ -24,8 +24,8 @@ development:
   primary:
     <<: *default
     database: apartment_migration_test_development
-    database_username: dev
-    database_password: dev
+    username: dev
+    password: dev
     schema_search_path: "public"
 <%= Tenants.tenant_db_configurations(:a, indent: 1) %>
 <%= Tenants.tenant_db_configurations(:b, indent: 1) %>

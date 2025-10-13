@@ -4,9 +4,9 @@ development:
       adapter: postgresql
       encoding: unicode
       database: apartment_migration_test_development
-      database_username: dev
-      database_password: dev
-      database_pool: 10
+      username: dev
+      password: dev
+      pool: 10
       host: localhost
       schema_search_path: "a"
       database_tasks: false # prevents migration errors on unexisting schemas.
@@ -14,9 +14,9 @@ development:
       adapter: postgresql
       encoding: unicode
       database: apartment_migration_test_development
-      database_username: dev
-      database_password: dev
-      database_pool: 10
+      username: dev
+      password: dev
+      pool: 10
       host: localhost
       schema_search_path: "a"
       database_tasks: false # prevents migration errors on unexisting schemas.
@@ -25,9 +25,9 @@ development:
       adapter: postgresql
       encoding: unicode
       database: apartment_migration_test_development
-      database_username: dev
-      database_password: dev
-      database_pool: 10
+      username: dev
+      password: dev
+      pool: 10
       host: localhost
       schema_search_path: "b"
       database_tasks: false # prevents migration errors on unexisting schemas.
@@ -35,9 +35,9 @@ development:
       adapter: postgresql
       encoding: unicode
       database: apartment_migration_test_development
-      database_username: dev
-      database_password: dev
-      database_pool: 10
+      username: dev
+      password: dev
+      pool: 10
       host: localhost
       schema_search_path: "b"
       database_tasks: false # prevents migration errors on unexisting schemas.
