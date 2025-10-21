@@ -1,0 +1,8 @@
+# packs/tenant_data/package.yml
+enforce_privacy: true
+enforce_dependencies: true
+# constants under this path can be used by *other* packages
+public_path: app/public/iot_data
+# declare what this engine may depend on (keep it tight)
+# dependencies:
+#   - . # allow internal references within the same package

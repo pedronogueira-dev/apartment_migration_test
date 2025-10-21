@@ -1,13 +1,13 @@
-require_relative "lib/iot_data/version"
+require_relative "lib/tenant_data/version"
 
 Gem::Specification.new do |spec|
-  spec.name        = "iot_data"
-  spec.version     = IotData::VERSION
+  spec.name        = "tenant_data"
+  spec.version     = TenantData::VERSION
   spec.authors     = [ "TODO: Write your name" ]
   spec.email       = [ "TODO: Write your email address" ]
   spec.homepage    = "TODO"
-  spec.summary     = "TODO: Summary of IotData."
-  spec.description = "TODO: Description of IotData."
+  spec.summary     = "TODO: Summary of TenantData."
+  spec.description = "TODO: Description of TenantData."
 
   # Prevent pushing this gem to RubyGems.org. To allow pushes either set the "allowed_push_host"
   # to allow pushing to a single host or delete this section to allow pushing to any host.
@@ -22,4 +22,5 @@ Gem::Specification.new do |spec|
   end
 
   spec.add_dependency "rails", ">= 8.0.3"
+  spec.add_dependency "shared_logic"
 end

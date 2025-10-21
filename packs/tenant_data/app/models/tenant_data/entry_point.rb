@@ -10,6 +10,10 @@
 #  updated_at :datetime         not null
 #
 
-class IotData::Entry < IotData::ApplicationRecord
-  self.table_name = "entries"
+class TenantData::EntryPoint < ::TenantData::ApplicationRecord
+  self.table_name = "entry_points"
+
+  validates :serial_nr, presence: true, uniqueness: true
+  validates :lat, presence: true
+  validates :long, presence: true
 end

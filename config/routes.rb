@@ -17,5 +17,8 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "dashboard#index"
-  resources :dashboard, only: [ :index ]
+  resources :dashboard, only: [ :index ] do
+    get :entries
+    get :connections
+  end
 end

@@ -1,0 +1,36 @@
+# See: Setting up the configuration file
+# https://github.com/Shopify/packwerk/blob/main/USAGE.md#configuring-packwerk
+require:
+  - packwerk-extensions
+# List of patterns for folder paths to include
+include:
+  - "**/*.{rb,rake,erb}"
+# List of patterns for folder paths to exclude
+exclude:
+  - "tmp/**/*"
+  - "log/**/*"
+  - "node_modules/**/*"
+  - "vendor/**/*"
+  - "db/schema.rb"
+  - "db/structure.sql"
+  - "db/migrate/**/*"
+  - "packs/*/spec/dummy/**/*"
+  - "packs/*/test/dummy/**/*"
+  - "packs/*/dummy/**/*"
+  - "packs/*/tmp/**/*"
+  - "packs/*/node_modules/**/*"
+
+# Patterns to find package configuration files
+# package_paths: "**/"
+package_paths:
+  - packs/*/
+  - .
+# List of custom associations, if any
+# custom_associations:
+# - "cache_belongs_to"
+
+# Whether or not you want the cache enabled (disabled by default)
+cache: true
+
+# Where you want the cache to be stored (default below)
+# cache_directory: 'tmp/cache/packwerk'

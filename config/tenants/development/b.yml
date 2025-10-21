@@ -1,0 +1,20 @@
+tenant:
+  adapter: postgresql
+  encoding: unicode
+  database: b_tenant_development
+  database_username: dev
+  database_password: dev
+  database_pool: 10
+  host: localhost
+  migrations_paths: 
+    - db/tenant_data
+iot:
+  adapter: postgresql
+  encoding: unicode
+  database: b_iot_development
+  database_username: dev
+  database_password: dev
+  database_pool: 10
+  host: localhost
+  migrations_paths:
+    - db/iot_data
