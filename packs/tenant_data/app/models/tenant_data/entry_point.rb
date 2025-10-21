@@ -10,7 +10,7 @@
 #  updated_at :datetime         not null
 #
 
-class TenantData::EntryPoint < ::TenantData::ApplicationRecord
+class TenantData::EntryPoint < ::TenantData::Config.base_record_klass
   self.table_name = "entry_points"
 
   validates :serial_nr, presence: true, uniqueness: true

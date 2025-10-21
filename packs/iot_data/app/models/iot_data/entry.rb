@@ -10,6 +10,6 @@
 #  updated_at :datetime         not null
 #
 
-class IotData::Entry < ::IotData::ApplicationRecord
+class IotData::Entry < ::IotData::Config.base_record_klass
   self.table_name = "entries"
 end
