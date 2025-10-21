@@ -23,6 +23,12 @@
   </head>
 
   <body>
+    <header>
+      <%= render "shared/tenant_switcher" %>
+      <!-- your nav … -->
+    </header>
+    <main role="main">
     <%= yield %>
+    </main>
   </body>
 </html>

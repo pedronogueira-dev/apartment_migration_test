@@ -1,10 +1,20 @@
-<p style="color: green"><%= notice %></p>
+<h1>Entry <%= @entry.id %></h1>
 
-<%= render @entry %>
+<dl>
+  <dt>Value</dt>
+  <dd><%= fmt_decimal(@entry.value) %></dd>
 
-<div>
-  <%= link_to "Edit this entry", edit_entry_path(@entry) %> |
-  <%= link_to "Back to entries", entries_path %>
+  <dt>Recorded at</dt>
+  <dd><%= fmt_timestamp(@entry.recorded_at) %></dd>
 
-  <%= button_to "Destroy this entry", @entry, method: :delete %>
-</div>
+  <dt>Entry Point</dt>
+  <dd><%= entry_point_label(@entry.entry_point_id, @entry_points_by_id) %></dd>
+
+  <dt>Entry Type</dt>
+  <dd><%= entry_type_label(@entry.entry_type_id, @entry_types_by_id) %></dd>
+</dl>
+
+<p>
+  <%= link_to "Edit", edit_entry_path(@entry.id) %> |
+  <%= link_to "Back", entries_path %>
+</p>

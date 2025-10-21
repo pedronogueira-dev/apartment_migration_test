@@ -1,37 +1,30 @@
-<%= form_with(model: entry) do |form| %>
-  <% if entry.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(entry.errors.count, "error") %> prohibited this entry from being saved:</h2>
-
-      <ul>
-        <% entry.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+<%= form_with model: @entry,
+              url: (@entry.respond_to?(:id) ? entry_path(@entry.id) : entries_path),
+              local: true do |f| %>
 
   <div>
-    <%= form.label :value, style: "display: block" %>
-    <%= form.text_field :value %>
+    <%= f.label :value, "Value" %><br>
+    <%= f.number_field :value, step: "0.000001", min: 0 %>
   </div>
 
   <div>
-    <%= form.label :recorded_at, style: "display: block" %>
-    <%= form.datetime_field :recorded_at %>
+    <%= f.label :recorded_at, "Recorded at" %><br>
+    <%= f.datetime_local_field :recorded_at %>
   </div>
 
   <div>
-    <%= form.label :entry_type_id, style: "display: block" %>
-    <%= form.text_field :entry_type_id %>
+    <%= f.label :entry_point_id, "Entry Point" %><br>
+    <%= f.select :entry_point_id, options_for_select(@entry_points, @entry.try(:entry_point_id)) %>
+    <small>format: SERIAL_NR (lat, long)</small>
   </div>
 
   <div>
-    <%= form.label :entry_point_id, style: "display: block" %>
-    <%= form.text_field :entry_point_id %>
+    <%= f.label :entry_type_id, "Entry Type" %><br>
+    <%= f.select :entry_type_id, options_for_select(@entry_types, @entry.try(:entry_type_id)) %>
+    <small>format: key — name</small>
   </div>
 
-  <div>
-    <%= form.submit %>
+  <div style="margin-top:1rem;">
+    <%= f.submit %>
   </div>
 <% end %>

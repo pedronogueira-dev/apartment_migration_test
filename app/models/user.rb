@@ -1,3 +1,15 @@
+=begin
+
+== Schema information for table 'users'
+
+column_name     column_type     column_default
+
+created_at      datetime        -
+email           string          -
+id              integer         -
+updated_at      datetime        -
+
+=end
 # == Schema Information
 #
 # Table name: users

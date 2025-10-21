@@ -1,6 +1,7 @@
 module ConnectionSwitcher
   ROLE   = :writing
   class << self
+    attr_reader :current_shard
     def normalize_shard(key)
       shard_key = key.to_s.downcase.strip.to_sym
 
@@ -16,7 +17,9 @@ module ConnectionSwitcher
 
       TenantData::ApplicationRecord.connected_to(role: ROLE, shard: shard) do
         IotData::ApplicationRecord.connected_to(role: ROLE, shard: shard) do
+          @current_shard = shard
           yield
+          @current_shard = :default
         end
       end
     end

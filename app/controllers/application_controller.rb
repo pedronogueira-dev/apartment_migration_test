@@ -1,7 +1,12 @@
 class ApplicationController < ActionController::Base
   protect_from_forgery with: :exception
+  helper_method :current_tenant
   before_action :set_current_tenant
   around_action :switch_tenant_from_param
+
+  def current_tenant
+    Current.tenant
+  end
 
   private
 

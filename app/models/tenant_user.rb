@@ -1,3 +1,16 @@
+=begin
+
+== Schema information for table 'tenant_users'
+
+column_name     column_type     column_default
+
+created_at      datetime        -
+id              integer         -
+tenant_id       integer         -
+updated_at      datetime        -
+user_id         integer         -
+
+=end
 # == Schema Information
 #
 # Table name: tenant_users

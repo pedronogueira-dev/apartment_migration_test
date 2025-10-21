@@ -1,70 +1,81 @@
 class EntriesController < ApplicationController
-  before_action :set_entry, only: %i[ show edit update destroy ]
+  before_action :set_tenant
+  before_action :load_entry, only: %i[show edit update destroy]
+  before_action :load_supports, only: %i[index new create edit update]
 
-  # GET /entries or /entries.json
   def index
-    @entries = Iot::Entry.all
+    filters = {
+      entry_point_id: params[:entry_point_id].presence,
+      entry_type_id:  params[:entry_type_id].presence
+    }.compact
+
+    @result  = IotData::EntryApi.list(filters:)
+    @entries = @result
   end
 
-  # GET /entries/1 or /entries/1.json
-  def show
-  end
-
-  # GET /entries/new
   def new
-    @entry = Iot::Entry.new
+    @entry = OpenStruct.new(value: nil, recorded_at: Time.current, entry_point_id: nil, entry_type_id: nil)
   end
 
-  # GET /entries/1/edit
-  def edit
-  end
+  def edit; end
 
-  # POST /entries or /entries.json
   def create
-    @entry = Iot::Entry.new(entry_params)
-
-    respond_to do |format|
-      if @entry.save
-        format.html { redirect_to @entry, notice: "Entry was successfully created." }
-        format.json { render :show, status: :created, location: @entry }
-      else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @entry.errors, status: :unprocessable_entity }
-      end
-    end
+    entry = IotData::EntryApi.create(attrs: entry_params.to_h.symbolize_keys)
+    redirect_to entry_path(entry.id), notice: "Entry created"
+  rescue ActiveRecord::RecordInvalid => e
+    @entry = OpenStruct.new(entry_params.to_h)
+    flash.now[:alert] = e.message
+    render :new, status: :unprocessable_entity
   end
 
-  # PATCH/PUT /entries/1 or /entries/1.json
   def update
-    respond_to do |format|
-      if @entry.update(entry_params)
-        format.html { redirect_to @entry, notice: "Entry was successfully updated.", status: :see_other }
-        format.json { render :show, status: :ok, location: @entry }
-      else
-        format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @entry.errors, status: :unprocessable_entity }
-      end
-    end
+    entry = IotData::EntryApi.update(id: params[:id], attrs: entry_params.to_h.symbolize_keys)
+    redirect_to entry_path(entry.id), notice: "Entry updated"
+  rescue ActiveRecord::RecordInvalid => e
+    @entry ||= IotData::EntryApi.fetch(id: params[:id])
+    flash.now[:alert] = e.message
+    render :edit, status: :unprocessable_entity
   end
 
-  # DELETE /entries/1 or /entries/1.json
   def destroy
-    @entry.destroy!
-
-    respond_to do |format|
-      format.html { redirect_to entries_path, notice: "Entry was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
-    end
+    IotData::EntryApi.destroy(id: params[:id])
+    redirect_to entries_path, notice: "Entry deleted"
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_entry
-      @entry = Iot::Entry.find(params.expect(:id))
-    end
 
-    # Only allow a list of trusted parameters through.
-    def entry_params
-      params.expect(entry: [ :value, :recorded_at, :entry_type_id, :entry_point_id ])
-    end
+  def set_tenant
+    @tenant = Current.tenant
+  end
+
+  def load_entry
+    @entry = IotData::EntryApi.fetch(id: params[:id])
+  end
+
+  def load_supports
+    # TenantData via public API
+    points = TenantData::EntryPointApi.list
+    @entry_points =
+      points.map { |p|
+        [
+          "#{p.serial_nr} (#{format('%.6f', p.lat)}, #{format('%.6f', p.long)})",
+          p.id
+        ]
+      }
+    @entry_points_by_id =
+      points.each_with_object({}) do |p, h|
+        h[p.id] = { serial_nr: p.serial_nr, lat: p.lat, long: p.long }
+      end
+
+    # Host app model
+    types = EntryType.order(:key, :name).select(:id, :key, :name)
+    @entry_types =
+      types.map { |t| [ "#{t.key} — #{t.name}", t.id ] }
+    @entry_types_by_id =
+      types.each_with_object({}) { |t, h| h[t.id] = { key: t.key, name: t.name } }
+  end
+
+  def entry_params
+    params.require(:entry).permit(:value, :recorded_at, :entry_point_id, :entry_type_id)
+  end
 end

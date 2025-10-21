@@ -1,0 +1,17 @@
+<% tenants = Tenant.order(:subdomain).select(:id, :subdomain) %>
+
+<div data-controller="layout--tenant-switcher">
+  <label for="layout_current_tenant_id">Tenant:</label>
+  <select id="layout_current_tenant_id"
+          name="current_tenant_id"
+          data-layout--tenant-switcher-target="select"
+          data-action="change->layout--tenant-switcher#change">
+    <option value=""><%= "— public —" %></option>
+
+    <% tenants.each do |t| %>
+      <option value="<%= t.id %>" <%= "selected" if t.id.to_s == current_tenant&.id&.to_s %>>
+        <%= t.subdomain %>
+      </option>
+    <% end %>
+  </select>
+</div>

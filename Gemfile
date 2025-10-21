@@ -49,12 +49,15 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+  gem "packwerk", "~> 3.2"
+  gem "packwerk-extensions", "~> 0.3.0"
+  gem "graphwerk", "~> 1.3"
 end
 
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
-  gem "annotate", "~> 2.6"
+  gem "annotate"
 end
 
 group :test do
@@ -65,5 +68,6 @@ end
 
 # gem "ros-apartment", require: "apartment"
 
-gem "tenant_data", path: "engines/tenant_data"
-gem "iot_data", path: "engines/iot_data"
+gem "shared_logic", path: "packs/shared_logic"
+gem "tenant_data", path: "packs/tenant_data"
+gem "iot_data", path: "packs/iot_data"

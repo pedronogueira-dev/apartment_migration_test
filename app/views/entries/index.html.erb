@@ -1,16 +1,52 @@
-<p style="color: green"><%= notice %></p>
-
-<% content_for :title, "Entries" %>
-
 <h1>Entries</h1>
 
-<div id="entries">
-  <% @entries.each do |entry| %>
-    <%= render entry %>
-    <p>
-      <%= link_to "Show this entry", entry %>
-    </p>
-  <% end %>
-</div>
+<%= form_with url: entries_path, method: :get, local: true do |f| %>
+  <div style="display:flex; gap:1rem; align-items:flex-end; flex-wrap:wrap;">
+    <div>
+      <label for="entry_point_id">Entry Point</label>
+      <%= select_tag :entry_point_id,
+            options_for_select(@entry_points, params[:entry_point_id]),
+            include_blank: "All entry points" %>
+    </div>
+    <div>
+      <label for="entry_type_id">Entry Type</label>
+      <%= select_tag :entry_type_id,
+            options_for_select(@entry_types, params[:entry_type_id]),
+            include_blank: "All entry types" %>
+    </div>
+    <div>
+      <%= f.submit "Filter" %>
+    </div>
+  </div>
+<% end %>
 
-<%= link_to "New entry", new_entry_path %>
+<p><%= link_to "New Entry", new_entry_path %></p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Value</th>
+      <th>Recorded at</th>
+      <th>Entry Point</th>
+      <th>Entry Type</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @entries.each do |e| %>
+      <tr>
+        <td><%= e.id %></td>
+        <td><%= fmt_decimal(e.value) %></td>
+        <td><%= fmt_timestamp(e.recorded_at) %></td>
+        <td><%= entry_point_label(e.entry_point_id, @entry_points_by_id) %></td>
+        <td><%= entry_type_label(e.entry_type_id, @entry_types_by_id) %></td>
+        <td>
+          <%= link_to "Show", entry_path(e.id) %> |
+          <%= link_to "Edit", edit_entry_path(e.id) %> |
+          <%= link_to "Delete", entry_path(e.id), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

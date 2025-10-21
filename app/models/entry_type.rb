@@ -1,3 +1,16 @@
+=begin
+
+== Schema information for table 'entry_types'
+
+column_name     column_type     column_default
+
+created_at      datetime        -
+id              integer         -
+key             string          -
+name            string          -
+updated_at      datetime        -
+
+=end
 # == Schema Information
 #
 # Table name: entry_types

@@ -19,6 +19,7 @@ exclude:
   - "packs/*/dummy/**/*"
   - "packs/*/tmp/**/*"
   - "packs/*/node_modules/**/*"
+  - "db/seeds.rb"
 
 # Patterns to find package configuration files
 # package_paths: "**/"

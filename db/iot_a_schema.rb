@@ -10,8 +10,27 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_26_132351) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_14_095824) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
+  create_table "ar_internal_metadata", primary_key: "key", id: :string, force: :cascade do |t|
+    t.string "value"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "entries", force: :cascade do |t|
+    t.decimal "value"
+    t.datetime "recorded_at", precision: nil
+    t.bigint "entry_type_id", null: false
+    t.bigint "entry_point_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["entry_point_id"], name: "index_entries_on_entry_point_id"
+    t.index ["entry_type_id"], name: "index_entries_on_entry_type_id"
+  end
+
+  create_table "schema_migrations", primary_key: "version", id: :string, force: :cascade do |t|
+  end
 end

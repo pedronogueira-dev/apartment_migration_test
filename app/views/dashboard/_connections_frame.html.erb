@@ -1,0 +1,18 @@
+<%= turbo_frame_tag "connections_frame" do %>
+    <% app_base = "::ApplicationRecord".safe_constantize %>
+    <% tenant_base  = "::TenantData::ApplicationRecord".safe_constantize %>
+    <% iot_base = "::IotData::ApplicationRecord".safe_constantize %>
+
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <p class="mb-0">
+        Public connection: <%= app_base.connection_db_config.configuration_hash %>
+        </p>
+        <p class="mb-0">
+            TenantData connection: <%= tenant_base.connection_db_config.configuration_hash %>
+        </p>
+        <p class="mb-0">
+            IotConnection connection: <%= iot_base.connection_db_config.configuration_hash %>
+        </p>
+    </div>
+<% end %>

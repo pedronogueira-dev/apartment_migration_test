@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_26_132351) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_14_095824) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -29,14 +29,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_26_132351) do
     t.datetime "updated_at", null: false
     t.index ["entry_point_id"], name: "index_entries_on_entry_point_id"
     t.index ["entry_type_id"], name: "index_entries_on_entry_type_id"
-  end
-
-  create_table "entry_points", force: :cascade do |t|
-    t.string "serial_nr"
-    t.decimal "lat"
-    t.decimal "long"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
   end
 
   create_table "entry_types", force: :cascade do |t|
@@ -70,7 +62,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_26_132351) do
     t.datetime "updated_at", null: false
   end
 
-  add_foreign_key "entries", "entry_points"
   add_foreign_key "tenant_users", "tenants"
   add_foreign_key "tenant_users", "users"
 end

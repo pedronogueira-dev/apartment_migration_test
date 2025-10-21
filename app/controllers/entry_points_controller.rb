@@ -3,7 +3,7 @@ class EntryPointsController < ApplicationController
 
   # GET /entry_points or /entry_points.json
   def index
-    @entry_points = TenantData::EntryPoint.all
+    @entry_points = TenantData::EntryPointApi.list
   end
 
   # GET /entry_points/1 or /entry_points/1.json
@@ -21,10 +21,10 @@ class EntryPointsController < ApplicationController
 
   # POST /entry_points or /entry_points.json
   def create
-    @entry_point = Tenant::EntryPoint.new(entry_point_params)
+    @entry_point = Tenant::EntryPointApi.create(entry_point_params)
 
     respond_to do |format|
-      if @entry_point.save
+      if @entry_point.persisted?
         format.html { redirect_to @entry_point, notice: "Entry point was successfully created." }
         format.json { render :show, status: :created, location: @entry_point }
       else
@@ -37,7 +37,7 @@ class EntryPointsController < ApplicationController
   # PATCH/PUT /entry_points/1 or /entry_points/1.json
   def update
     respond_to do |format|
-      if @entry_point.update(entry_point_params)
+      if Tenant::EntryPointApi.update(id: @entry_point.id, params: entry_point_params)
         format.html { redirect_to @entry_point, notice: "Entry point was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @entry_point }
       else
@@ -60,7 +60,7 @@ class EntryPointsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_entry_point
-      @entry_point = Tenant::EntryPoint.find(params.expect(:id))
+      @entry_point = Tenant::EntryPointApi.fetch(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.

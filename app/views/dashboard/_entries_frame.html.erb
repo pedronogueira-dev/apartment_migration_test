@@ -1,45 +1,47 @@
-<div>
-  <%= render partial:  'connection_html' %>
-  <h4>Entries</h4>
-  <table class="ep-table">
-    <thead>
-      <tr>
-        <th colspan="3">EntryPoint</th>
-        <th colspan="4">Entry</th>
-      </tr>
-      <tr>
-        <th>Serial #</th>
-        <th>Lat</th>
-        <th>Long</th>
-        <th>Recorded At</th>
-        <th>Type</th>
-        <th>Value</th>
-        <th>EntryPoint ID</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% entry_points.each do |ep| %>
-        <!-- Parent row -->
-        <tr class="ep-row">
-          <td><strong><%= ep.serial_nr %></strong></td>
-          <td><%= ep.lat %></td>
-          <td><%= ep.long %></td>
-          <td colspan="4" class="muted">entries below…</td>
+<%= turbo_frame_tag "entries_frame" do %>
+  <div>
+    <h4>Entries</h4>
+    <table class="ep-table">
+      <thead>
+        <tr>
+          <th colspan="3">EntryPoint</th>
+          <th colspan="4">Entry</th>
         </tr>
-
-        <!-- Child rows -->
-        <% ep.entries.each do |e| %>
-          <tr class="entry-row">
-            <td></td>
-            <td></td>
-            <td></td>
-            <td><%= e.recorded_at&.strftime('%Y-%m-%d %H:%M') %></td>
-            <td><%= e.entry_type.name %></td>
-            <td><%= e.value %></td>
-            <td><%= e.entry_point.serial_nr %></td>
+        <tr>
+          <th>Serial #</th>
+          <th>Lat</th>
+          <th>Long</th>
+          <th>Recorded At</th>
+          <th>Type</th>
+          <th>Value</th>
+          <th>EntryPoint ID</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% entry_points.each do |ep| %>
+          <!-- Parent row -->
+          <tr class="ep-row">
+            <td><strong><%= ep.serial_nr %></strong></td>
+            <td><%= ep.lat %></td>
+            <td><%= ep.long %></td>
+            <td colspan="4" class="muted">entries below…</td>
           </tr>
+
+          <!-- Child rows -->
+          <%# IotData::Entries::FetchForEntryPoint.call(ep.id).each do |e| %>
+          <% IotData::EntryApi.list(filters: {entry_point_id: ep.id} ).each do |e| %>
+            <tr class="entry-row">
+              <td></td>
+              <td></td>
+              <td></td>
+              <td><%= e.recorded_at&.strftime('%Y-%m-%d %H:%M') %></td>
+              <td><%= EntryType.find_by(id: e.entry_type_id).name %></td>
+              <td><%= e.value %></td>
+              <td><%= ep.serial_nr %></td>
+            </tr>
+          <% end %>
         <% end %>
-      <% end %>
-    </tbody>
-  </table>
-</div>
+      </tbody>
+    </table>
+  </div>
+<% end %>

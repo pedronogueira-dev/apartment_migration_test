@@ -1,3 +1,15 @@
+=begin
+
+== Schema information for table 'tenants'
+
+column_name     column_type     column_default
+
+created_at      datetime        -
+id              integer         -
+subdomain       string          -
+updated_at      datetime        -
+
+=end
 # == Schema Information
 #
 # Table name: tenants

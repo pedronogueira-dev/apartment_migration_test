@@ -47,7 +47,6 @@ ConnectionSwitcher.switch_shard("public") do
   return if Tenant.any? || Rails.env.test?
   Tenants::SHARDS.each do |subdomain|
     Tenant.find_or_initialize_by(subdomain: subdomain.to_s).save!
-    create_tenant_schema!(subdomain.to_s)
   end
   User.find_or_initialize_by(email: "user1@test1.com").save!
   User.find_or_initialize_by(email: "user2@test.com").save!
@@ -60,14 +59,14 @@ ConnectionSwitcher.switch_shard("a") do
   TenantData::EntryPoint.find_or_initialize_by(serial_nr: "EP-002", lat: 34.0522, long: -118.2437).save!
   TenantData::EntryPoint.find_or_initialize_by(serial_nr: "EP-003", lat: 51.5074, long: -0.1278).save!
 
-  IotData::Entry.find_or_initialize_by(entry_type: EntryType.first, value: 100, recorded_at: Time.now, entry_point_id: TenantData::EntryPoint.first.id).save!
-  IotData::Entry.find_or_initialize_by(entry_type: EntryType.first, value: 100, recorded_at: Time.now, entry_point_id: TenantData::EntryPoint.second.id).save!
-  IotData::Entry.find_or_initialize_by(entry_type: EntryType.first, value: 100, recorded_at: Time.now, entry_point_id: TenantData::EntryPoint.third.id).save!
+  IotData::Entry.find_or_initialize_by(entry_type_id: EntryType.first.id, value: 100, recorded_at: Time.now, entry_point_id: TenantData::EntryPoint.first.id).save!
+  IotData::Entry.find_or_initialize_by(entry_type_id: EntryType.second.id, value: 100, recorded_at: Time.now, entry_point_id: TenantData::EntryPoint.second.id).save!
+  IotData::Entry.find_or_initialize_by(entry_type_id: EntryType.third.id, value: 100, recorded_at: Time.now, entry_point_id: TenantData::EntryPoint.third.id).save!
 
-  IotData::Entry.find_or_initialize_by(entry_type: EntryType.second, value: 100, recorded_at: Time.now, entry_point_id: TenantData::EntryPoint.first.id).save!
+  IotData::Entry.find_or_initialize_by(entry_type_id: EntryType.second.id, value: 100, recorded_at: Time.now, entry_point_id: TenantData::EntryPoint.first.id).save!
 end
 
 ConnectionSwitcher.switch_shard("b") do
   TenantData::EntryPoint.find_or_initialize_by(serial_nr: "EP-001", lat: 50.728, long: -79.0160).save!
-  IotData::Entry.find_or_initialize_by(entry_type: EntryType.second, value: 100, recorded_at: Time.now, entry_point_id: TenantData::EntryPoint.first.id).save!
+  IotData::Entry.find_or_initialize_by(entry_type_id: EntryType.second.id, value: 100, recorded_at: Time.now, entry_point_id: TenantData::EntryPoint.first.id).save!
 end
