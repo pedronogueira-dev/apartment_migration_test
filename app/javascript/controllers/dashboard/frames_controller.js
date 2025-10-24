@@ -9,7 +9,6 @@ export default class extends Controller {
   connect() {
     this.listener = (e) => this.reload(e.detail?.id || "")
     window.addEventListener("tenant:changed", this.listener)
-
     // initialize using the current value in the layout select (in case the event fired earlier)
     const select = document.getElementById("layout_current_tenant_id")
     const initialId = select ? (select.value || "") : ""
@@ -21,16 +20,14 @@ export default class extends Controller {
   }
 
   reload(tenantId) {
-    const qs = `?current_tenant_id=${encodeURIComponent(tenantId)}`
     const connections = document.getElementById("connections_frame")
     const entries     = document.getElementById("entries_frame")
-
     if (connections && this.connectionsSrcValue) {
-      const url = this.connectionsSrcValue + qs
+      const url = this.connectionsSrcValue
       if (connections.src !== url) connections.src = url
     }
     if (entries && this.entriesSrcValue) {
-      const url = this.entriesSrcValue + qs
+      const url = this.entriesSrcValue
       if (entries.src !== url) entries.src = url
     }
   }

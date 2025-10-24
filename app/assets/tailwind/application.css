@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "tailwindcss";
+
+/* Tell Tailwind where your templates live (v4) */
+@source "../views", "../helpers", "../javascript";
+
+/* Import component CSS from the sibling 'components' folder */
+@import "../stylesheets/components/navbar.css";
+@import "../stylesheets/components/sidebar.css";
+
+@layer components {
+/* Layout row under navbar */
+  .layout { @apply flex; min-height: calc(100vh - var(--nav-h)); }
+  .btn-side {
+    @apply w-full inline-flex items-center justify-start gap-2
+           rounded-md border border-gray-300 bg-white
+           px-3 py-2 text-sm font-medium text-gray-800
+           hover:bg-gray-50 hover:border-gray-400
+           focus:outline-none focus:ring-2 focus:ring-blue-400
+           disabled:opacity-50 disabled:pointer-events-none;
+  }
+}

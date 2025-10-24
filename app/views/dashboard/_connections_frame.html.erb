@@ -3,8 +3,7 @@
     <% tenant_base  = TenantData::Config.base_record_klass %>
     <% iot_base = IotData::Config.base_record_klass %>
 
-
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="d-flex justify-content-between align-items-center mb-3 bg-lime-50">
         <p class="mb-0">
         Public connection: <%= app_base.connection_db_config.configuration_hash %>
         </p>

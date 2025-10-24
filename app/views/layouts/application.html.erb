@@ -18,17 +18,26 @@
     <link rel="apple-touch-icon" href="/icon.png">
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%# = stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
-    <header>
-      <%= render "shared/tenant_switcher" %>
-      <!-- your nav … -->
+    <header class="navbar">
+      <div class="navbar-right navbar-group">
+        <%= render "shared/tenant_switcher" %>
+      </div>
     </header>
-    <main role="main">
-    <%= yield %>
-    </main>
+    <div class="layout flex min-h-[calc(100vh-3.5rem)]">
+      <aside id="sidebar"
+             class="sidebar" 
+             data-layout--sidebar-target="container">
+        <%= render "layouts/sidebar" %>
+      </aside>
+      <main role="main" class="content">
+      <%= yield %>
+      </main>
+    </div>
   </body>
 </html>

@@ -1,7 +1,7 @@
 require_relative "boot"
 
 require "rails/all"
-
+require_relative "./middleware/tenant_shard_selector"
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
@@ -27,5 +27,11 @@ module ApartmentMigrationTest
     # config.eager_load_paths << Rails.root.join("extras")
     Rails.autoloaders.main.collapse(Rails.root.join("lib/core_extended"))
     Dir[File.join(Rails.root, "lib", "core_extended", "*.rb")].sort.each { |file| require file }
+
+    # config.active_record.shard_selector = { lock: true }
+    # config.active_record.shard_resolver = ->(request) { Tenant.find_by(id: request.cookie_jar["current_tenant_id"]) }
+    config.x.tenant.header_key = "X-Current-Tenant-Id"
+    config.x.tenant.cookie_key = "current_tenant_id"
+    config.middleware.insert_after ActionDispatch::Session::CookieStore, TenantShardSelector
   end
 end

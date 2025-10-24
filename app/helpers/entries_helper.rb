@@ -6,7 +6,7 @@ module EntriesHelper
   end
 
   def fmt_timestamp(ts)
-    ts&.to_s(:long) || "-"
+    ts&.to_formatted_s(:long) || "-"
   end
 
   def entry_point_label(id, points_by_id)

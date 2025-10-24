@@ -39,3 +39,5 @@ db/tenant_data
 db/iot_data
 db/schema.rb
 db/*_schema.rb
+/app/assets/builds/*
+!/app/assets/builds/.keep

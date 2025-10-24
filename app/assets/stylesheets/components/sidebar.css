@@ -1,0 +1,19 @@
+@layer components {
+  .sidebar {
+    @apply w-64 bg-gray-100 border-r border-gray-200 p-4 overflow-y-auto
+           sticky self-start;
+    top: var(--nav-h);
+    min-height: calc(100vh - var(--nav-h));
+  }
+
+  /* Main content area */
+  .content { @apply flex-1 p-6 overflow-y-auto; }
+
+  /* Sidebar list styling (optional) */
+  .sidebar-list { @apply list-none p-0 m-0; }
+  .sidebar-item  { @apply my-2; }
+
+  /* If you still want hide/fade variants, keep these utility helpers */
+  .sidebar-item--hidden   { display: none !important; }
+  .sidebar-item--inactive { opacity: .45; pointer-events: none; }
+}

@@ -1,7 +1,6 @@
 class EntriesController < ApplicationController
-  before_action :set_tenant
   before_action :load_entry, only: %i[show edit update destroy]
-  before_action :load_supports, only: %i[index new create edit update]
+  before_action :load_supports, only: %i[index show new create edit update]
 
   def index
     filters = {
@@ -16,6 +15,8 @@ class EntriesController < ApplicationController
   def new
     @entry = OpenStruct.new(value: nil, recorded_at: Time.current, entry_point_id: nil, entry_type_id: nil)
   end
+
+  def show; end
 
   def edit; end
 

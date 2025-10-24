@@ -14,7 +14,6 @@ module ConnectionSwitcher
 
     def switch_shard(key)
       shard = normalize_shard(key)
-
       TenantData::Config.base_record_klass.connected_to(role: ROLE, shard: shard) do
         IotData::Config.base_record_klass.connected_to(role: ROLE, shard: shard) do
           @current_shard = shard

@@ -1,9 +1,10 @@
 <% tenants = Tenant.order(:subdomain).select(:id, :subdomain) %>
 
-<div data-controller="layout--tenant-switcher">
-  <label for="layout_current_tenant_id">Tenant:</label>
+<div class="flex items-center gap-2" data-controller="layout--tenant-switcher">
+  <label for="layout_current_tenant_id" class="font-medium text-white/90">Tenant:</label>
   <select id="layout_current_tenant_id"
           name="current_tenant_id"
+          class="btn-select min-w-[9rem]"
           data-layout--tenant-switcher-target="select"
           data-action="change->layout--tenant-switcher#change">
     <option value=""><%= "— public —" %></option>

@@ -1,0 +1,35 @@
+<!-- app/views/layouts/_sidebar.html.erb -->
+<aside class="sidebar" data-controller="layout--sidebar-reload">
+  <ul class="sidebar-list">
+    <li class="sidebar-item" >
+      <%= link_to "Home", root_path, class: "btn-side" %>
+    </li>
+    <hr>
+    <!-- Tenant-required links (always rendered, JS toggles state) -->
+    <li class="sidebar-item" data-tenant-only="true">
+      <%= link_to "Entry Points", entry_points_path,
+            class: "btn-side"%>
+    </li>
+    <li class="sidebar-item" data-tenant-only="true">
+      <%= link_to "Entries", entries_path,
+            class: "btn-side"%>
+    </li>
+  </ul>
+</aside>
+
+<style>
+  .sidebar { width: 250px; background: #f8f8f8; padding: 1rem; border-right: 1px solid #ddd; }
+  .sidebar-list { list-style: none; padding: 0; margin: 0; }
+  .sidebar-item { margin: .5rem 0; }
+
+  /* visually hidden items */
+  .sidebar-item--hidden {
+    display: none !important;
+  }
+
+  /* if you prefer fading instead of hiding */
+  .sidebar-item--inactive {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+</style>
